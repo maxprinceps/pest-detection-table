@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* ===== GLOBAL ===== */
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f5f7fb;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+  text-align: center;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+/* ===== STATS CARDS ===== */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  font-size: 14px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 18px;
+  color: #2563eb;
+}
+
+/* ===== FILTER BUTTONS ===== */
+.filters {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.flab {
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+.fb {
+  border: none;
+  padding: 8px 14px;
+  margin: 5px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.fb:hover {
+  background: #cbd5f5;
+}
+
+.fb.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* ===== COUNT TEXT ===== */
+.count {
+  text-align: center;
+  margin: 10px 0 20px;
+  color: #475569;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.tw {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead {
+  background: #1e293b;
+  color: white;
+}
+
+th {
+  padding: 10px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+/* zebra rows */
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* hover effect */
+tbody tr:hover {
+  background: #eef2ff;
+}
+
+/* ===== TAGS & PILLS ===== */
+.pill {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: white;
+  font-weight: 600;
+}
+
+/* category colors */
+.p-iot { background: #0ea5e9; }
+.p-cnn { background: #10b981; }
+.p-yolo { background: #6366f1; }
+.p-edge { background: #f59e0b; }
+.p-uav { background: #ef4444; }
+.p-trap { background: #8b5cf6; }
+.p-sur { background: #64748b; }
+.p-dat { background: #14b8a6; }
+
+.tag {
+  background: #e2e8f0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* ===== STATUS ===== */
+.yes {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.no {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.na {
+  color: #64748b;
+}
+
+/* ===== SPECIAL TEXT ===== */
+.key {
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.lim {
+  color: #7f1d1d;
+}
+
+.acc {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.ref {
+  font-weight: bold;
+}
+
+.year {
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* ===== SCROLLBAR (optional premium look) ===== */
+.tw::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tw::-webkit-scrollbar-thumb {
+  background: #cbd5f5;
+  border-radius: 10px;
+}
+    </style>
+    
+</head>
+<body>
+    <div style="padding:16px 0">
+<h2>Comprehensive Comparison of Smart IoT-Based Pest Detection Systems (2019–2025)</h2>
+<p class="subtitle">Survey paper: Smart IoT-Based Pest Detection Using Computer Vision</p>
+
+<div class="stats">
+<div class="stat"><strong>37</strong>Papers reviewed</div>
+<div class="stat"><strong>2019–2025</strong>Time span</div>
+<div class="stat"><strong>9</strong>Categories</div>
+<div class="stat"><strong>12</strong>Evaluation metrics tracked</div>
+<!-- <div class="stat"><strong>100%</strong>DOI verified</div> -->
+</div>
+
+<div class="filters">
+<span class="flab">Filter:</span>
+<button class="fb active" data-cat="all">All (37)</button>
+<button class="fb" data-cat="IoT System">IoT System (6)</button>
+<button class="fb" data-cat="CNN">CNN Classification (4)</button>
+<button class="fb" data-cat="YOLO">YOLO Detection (8)</button>
+<button class="fb" data-cat="Edge/TinyML">Edge / TinyML (4)</button>
+<button class="fb" data-cat="UAV">UAV / Drone (3)</button>
+<button class="fb" data-cat="Smart Trap">Smart Trap (2)</button>
+<button class="fb" data-cat="Survey">Survey / Review (7)</button>
+<button class="fb" data-cat="Dataset">Dataset (3)</button>
+</div>
+
+<p class="count" id="cnt">Showing <strong>38</strong> of 38 papers</p>
+
+<div class="tw">
+<table id="tbl">
+<thead>
+<tr>
+<th>Ref</th>
+<th>Authors (Year)</th>
+<th>Category</th>
+<th>Model / Approach</th>
+<th>Dataset</th>
+<th>Accuracy / mAP</th>
+<th>Inference Speed</th>
+<th>IoT Platform</th>
+<th>Deployment</th>
+<th>Real-time</th>
+<th>Communication</th>
+<th>Key Contribution</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody id="tbody">
+<tr data-cat="IoT System">
+<td class="ref">[I1]<br><span class="year">2025</span></td>
+<td><span class="auth">Nyakuri et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">Tiny-LiteNet (custom lightweight CNN, knowledge distillation from MobileNetV2)</td>
+<td><span class="tag">PlantVillage + custom field (Rwanda)</span></td>
+<td class="acc">98.6% acc · 98.4% F1 · 98.2% Recall</td>
+<td>16 ms</td>
+<td>Raspberry Pi 5 + HD camera + GSM/GPRS</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>GSM/GPRS</td>
+<td class="key">First solar-powered edge IoT pest device; 1.2 MB model; Grad-CAM explainability; benchmarked 6 edge platforms</td>
+<td class="lim">Limited pest species; Africa-only field dataset</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[B1]<br><span class="year">2024</span></td>
+<td><span class="auth">Ahmed et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">IoT platform + cloud ML + automated pesticide actuators</td>
+<td><span class="tag">Custom multi-sensor field dataset</span></td>
+<td class="acc">34% pesticide reduction vs. baseline</td>
+<td>&lt;1 min alert</td>
+<td>Multi-sensor nodes + cloud backend</td>
+<td><span class="tag">Hybrid</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>Cellular/WiFi</td>
+<td class="key">Closed-loop IoT pest management; first validated 34% pesticide reduction; sensor fusion (temp, humidity, image)</td>
+<td class="lim">Single crop; cloud dependency; no offline mode</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[B3]<br><span class="year">2025</span></td>
+<td><span class="auth">Ibrahim et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">ResNet50 + IoT pivot + targeted spray arm</td>
+<td><span class="tag">Custom pest + disease dataset</span></td>
+<td class="acc">96%+ classification accuracy</td>
+<td>Real-time</td>
+<td>Raspberry Pi + proximity sensors + spray actuator</td>
+<td><span class="tag">Edge+Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>WiFi</td>
+<td class="key">Automated treatment response on positive detection; targeted spray reduces chemical use; proximity-triggered capture</td>
+<td class="lim">Lighting sensitivity; single crop type; single deployment location</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[B4]<br><span class="year">2020</span></td>
+<td><span class="auth">Chen et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">AIoT: image recognition + environmental sensor fusion</td>
+<td><span class="tag">Custom pest dataset (multi-sensor)</span></td>
+<td class="acc">Pioneering system — qualitative validation</td>
+<td>Real-time</td>
+<td>IoT embedded node</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>WiFi</td>
+<td class="key">Pioneering AIoT fusion showing visual + environmental sensors outperform single modality for pest detection</td>
+<td class="lim">Limited species diversity; no quantitative comparison to pure-CV baselines</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[I3]<br><span class="year">2023</span></td>
+<td><span class="auth">Azfar et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">Motion sensors + CNN camera classifier + drone spray</td>
+<td><span class="tag">Custom cotton pest dataset</span></td>
+<td class="acc">System validated — event-triggered design</td>
+<td>Event-triggered</td>
+<td>Arduino + Raspberry Pi + drone</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>WiFi</td>
+<td class="key">Event-triggered sensing: activates CNN only when motion detected, cuts power use vs. continuous imaging</td>
+<td class="lim">Cotton pest only; single-pest focus; no species-level accuracy reported</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[S2]<br><span class="year">2023</span></td>
+<td><span class="auth">Garg et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">CROPCARE: MobileNetV2 + Jetson Nano + adaptive preprocessing</td>
+<td><span class="tag">Custom (tomato, pepper, bean; 6 pest species)</span></td>
+<td class="acc">&lt;100 ms inference; 90 s alert delivery</td>
+<td>&lt;100 ms</td>
+<td>Jetson Nano + WiFi</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>WiFi</td>
+<td class="key">Modular AIoT architecture; adaptive histogram equalization reduces false positives; mobile alert delivery</td>
+<td class="lim">3 crops; proprietary dataset; no edge quantization</td>
+</tr>
+<tr data-cat="CNN">
+<td class="ref">[C3]<br><span class="year">2022</span></td>
+<td><span class="auth">Ullah et al.</span></td>
+<td><span class="pill p-cnn">CNN</span></td>
+<td class="key">DeepPestNet — custom 11-layer CNN with multi-scale feature blocks</td>
+<td><span class="tag">Deng crop pest dataset (10 classes)</span></td>
+<td class="acc">98.92% accuracy</td>
+<td>GPU inference</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="no">✗ No</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Purpose-built pest CNN outperforms adapted VGG-16, ResNet-50, InceptionV3; optimized for inter-species visual similarity</td>
+<td class="lim">Single dataset (10 classes); no edge deployment; no IoT integration</td>
+</tr>
+<tr data-cat="CNN">
+<td class="ref">[C4]<br><span class="year">2022</span></td>
+<td><span class="auth">Albattah et al.</span></td>
+<td><span class="pill p-cnn">CNN</span></td>
+<td class="key">Improved EfficientNetV2-B4 + additional dense layers + batch norm</td>
+<td><span class="tag">PlantVillage (drone-captured)</span></td>
+<td class="acc">99.99% acc · 99.63% prec · 99.93% recall</td>
+<td>GPU inference</td>
+<td>GPU + drone camera</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="no">✗ No</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Drone + improved EfficientNetV2-B4; batch norm at input standardizes aerial imagery; multi-class disease + pest</td>
+<td class="lim">PlantVillage only (controlled); high accuracy may not generalize to field conditions</td>
+</tr>
+<tr data-cat="CNN">
+<td class="ref">[C2]<br><span class="year">2025</span></td>
+<td><span class="auth">Venkateswara et al.</span></td>
+<td><span class="pill p-cnn">CNN</span></td>
+<td class="key">Autoencoder-based augmentation + CNN classifier + RGB localization</td>
+<td><span class="tag">IP102 (82 of 102 classes)</span></td>
+<td class="acc">Improved mAP on rare classes vs. baselines</td>
+<td>GPU inference</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="no">✗ No</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Autoencoder synthetic augmentation for long-tail IP102 classes; RGB + object detection for simultaneous localization</td>
+<td class="lim">IP102 only; no IoT integration; no edge deployment evaluated</td>
+</tr>
+<tr data-cat="CNN">
+<td class="ref">[C5]<br><span class="year">2024</span></td>
+<td><span class="auth">Subburaj et al.</span></td>
+<td><span class="pill p-cnn">CNN</span></td>
+<td class="key">EfficientNetV2 transfer learning + Grad-CAM explainability</td>
+<td><span class="tag">Custom agricultural pest dataset</span></td>
+<td class="acc">High accuracy under high intra-class variability</td>
+<td>GPU inference</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="no">✗ No</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Grad-CAM validates model attends to biologically meaningful regions; robust to high intraspecies variability</td>
+<td class="lim">Custom dataset limits cross-study comparison; no quantitative mAP vs. standard benchmark</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[C9]<br><span class="year">2023</span></td>
+<td><span class="auth">Zhang X. et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Improved YOLOv5 + copy-paste data augmentation</td>
+<td><span class="tag">Greenhouse sticky trap (5 species: thrips, whitefly, aphid, leafminer, housefly)</span></td>
+<td class="acc">96% precision (↑ from 64% baseline)</td>
+<td>Real-time GPU</td>
+<td>GPU + greenhouse camera system</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">End-to-end system design: LED trap device + copy-paste augmentation + improved YOLOv5; 32pp precision gain</td>
+<td class="lim">Greenhouse only; 5 species; no edge deployment</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[C8]<br><span class="year">2022</span></td>
+<td><span class="auth">Zhang W. et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Rotation detection algorithm + YOLOv5 backbone + rotated anchors</td>
+<td><span class="tag">Multi-species field pest dataset</span></td>
+<td class="acc">Reduced FP vs. axis-aligned detectors</td>
+<td>Real-time GPU</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">First rotation-aware pest detector; arbitrary-orientation bounding boxes reduce FP for rotated pest instances</td>
+<td class="lim">Occlusion by vegetation remains main failure mode; no IoT integration</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[Y1]<br><span class="year">2024</span></td>
+<td><span class="auth">Dong et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">PestLite: YOLOv5 + MTSPPF + involution + CARAFE upsampling</td>
+<td><span class="tag">IP102</span></td>
+<td class="acc">Competitive mAP; model size ↓ vs. YOLOv5</td>
+<td>Faster than YOLOv5</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">MTSPPF replaces SPP for multi-scale simultaneous feature capture; involution + CARAFE reduce params without mAP loss</td>
+<td class="lim">IP102 only; no IoT or edge deployment tested</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[Y2]<br><span class="year">2023</span></td>
+<td><span class="auth">Xiang et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Yolo-Pest: YOLOv5 + CAC3 cross-attention CSP module</td>
+<td><span class="tag">Teddy Cup pest dataset (small targets)</span></td>
+<td class="acc">Highest mAP@0.5; 30+ FPS</td>
+<td>30+ FPS GPU</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">CAC3 attention-guided CSP block improves small-target detection; outperforms YOLOv3, v4, v5, SSD, Faster R-CNN</td>
+<td class="lim">Single small-target dataset; no multi-crop or geographic validation</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[Y3]<br><span class="year">2023</span></td>
+<td><span class="auth">Tang et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Improved Pest-YOLO: ECA attention + transformer encoder in YOLOv5 neck</td>
+<td><span class="tag">Pest24 (24 classes, 25K images)</span></td>
+<td class="acc">73.4% mAP</td>
+<td>Multi-platform benchmarked</td>
+<td>GPU / CPU / embedded</td>
+<td><span class="tag">Cloud/Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">ECA + transformer neck captures channel-wise and long-range spatial dependencies; multi-platform latency analysis provided</td>
+<td class="lim">Pest24 only; 24 classes China-specific; accuracy lower than CNN classifiers on controlled data</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[Y4]<br><span class="year">2024</span></td>
+<td><span class="auth">Zheng et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Rice-YOLO: YOLOv8-N + efficient detection head + dynamic upsampling</td>
+<td><span class="tag">IP102 + R2000 (rice-specific, 16 classes)</span></td>
+<td class="acc">98.8% mAP@0.5 (R2000) · 76.6% mAP@0.5 (IP102)</td>
+<td>Lightweight, near real-time</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Crop-specific model adaptation; rice-specialized YOLOv8-N outperforms generic models on R2000 by 2.8pp</td>
+<td class="lim">Rice only; limited crop generalization tested</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[Y5]<br><span class="year">2024</span></td>
+<td><span class="auth">Khan et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">YOLOv5s + attention modules + expanded CSP + UAV pipeline</td>
+<td><span class="tag">Aerial UAV imagery (crop pest survey)</span></td>
+<td class="acc">96% avg precision · 93% avg recall</td>
+<td>Real-time flight processing</td>
+<td>GPU + UAV payload</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>Cellular</td>
+<td class="key">UAV-optimized YOLOv5s with attention and CSP expansion; 96% AP from 5–15m altitude — comparable to ground-level</td>
+<td class="lim">Limited pest species in aerial dataset; single altitude range tested</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[Y6]<br><span class="year">2023</span></td>
+<td><span class="auth">Ali F. et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Faster-PestNet: Faster R-CNN + MobileNet backbone (lightweight)</td>
+<td><span class="tag">IP102 (102 classes)</span></td>
+<td class="acc">82.43% accuracy</td>
+<td>CPU-deployable</td>
+<td>Mid-range CPU / IoT processor</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">First CPU-deployable two-stage pest detector; 82.43% on IP102 without GPU — viable for IoT field devices</td>
+<td class="lim">Accuracy gap vs. GPU models; two-stage latency higher than YOLO for edge use</td>
+</tr>
+<tr data-cat="YOLO">
+<td class="ref">[C10]<br><span class="year">2025</span></td>
+<td><span class="auth">Zhang L. et al.</span></td>
+<td><span class="pill p-yolo">YOLO</span></td>
+<td class="key">Multi-scale hierarchical CNN for dense multi-species localization</td>
+<td><span class="tag">New annotated multi-species field dataset</span></td>
+<td class="acc">Improved detection in dense pest clusters</td>
+<td>GPU inference</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Advances dense-cluster pest detection; new multi-species field dataset released; hierarchical feature extraction at multiple scales</td>
+<td class="lim">New dataset — limited cross-dataset validation; no IoT integration</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[I4]<br><span class="year">2024</span></td>
+<td><span class="auth">Ali M.A. et al.</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">Acoustic PID sensors + HFDLNet deep learning for sound signatures</td>
+<td><span class="tag">72-species acoustic pest dataset (7,200 recordings)</span></td>
+<td class="acc">99.87% acc · 99.93% F1 · 99.96% recall</td>
+<td>Real-time acoustic</td>
+<td>IoT acoustic sensor node + solar generator</td>
+<td><span class="tag">Hybrid</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>WiFi</td>
+<td class="key">Acoustic pest detection penetrates canopy opacity; 99.87% on 72 species; solar-powered field deployment; complements visual CV</td>
+<td class="lim">Acoustic modality only; no visual fusion demonstrated; single-environment validation</td>
+</tr>
+<tr data-cat="IoT System">
+<td class="ref">[I1b]<br><span class="year">2023</span></td>
+<td><span class="auth">Prasath &amp; Akila</span></td>
+<td><span class="pill p-iot">IoT System</span></td>
+<td class="key">WO-DNN (weight-optimized deep neural network) + HHO metaheuristic + IoT</td>
+<td><span class="tag">Multi-species agricultural (IoT sensor-collected)</span></td>
+<td class="acc">99.87% accuracy</td>
+<td>Cloud inference</td>
+<td>Distributed agricultural IoT sensors + cloud</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">IoT sensor network with HHO-optimized DNN; WO-DNN outperforms YOLOv5m and Faster-PestNet; multi-class capability</td>
+<td class="lim">Cloud-dependent; proprietary dataset; no edge deployment tested</td>
+</tr>
+<tr data-cat="Edge/TinyML">
+<td class="ref">[E1]<br><span class="year">2024</span></td>
+<td><span class="auth">Gookyi et al.</span></td>
+<td><span class="pill p-edge">Edge/TinyML</span></td>
+<td class="key">TinyML: 8-bit quantized CNN on Arduino Nano 33 BLE Sense</td>
+<td><span class="tag">Maize leaf disease dataset</span></td>
+<td class="acc">&lt;2% accuracy loss at 75% model compression</td>
+<td>MCU real-time</td>
+<td>Arduino Nano 33 BLE Sense</td>
+<td><span class="tag">TinyML</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>BLE</td>
+<td class="key">8-bit quantization enables CNN on sub-$20 MCU; &lt;2% accuracy loss at 75% model compression; TinyML platform comparison (Edge Impulse, TF Lite)</td>
+<td class="lim">Maize only; limited pest diversity; leaf disease not pest bodies</td>
+</tr>
+<tr data-cat="Edge/TinyML">
+<td class="ref">[E2]<br><span class="year">2024</span></td>
+<td><span class="auth">Zhang J. et al.</span></td>
+<td><span class="pill p-edge">Edge/TinyML</span></td>
+<td class="key">ISMSFuse: RGB + NIR spectral fusion with cross-modal attention for edge</td>
+<td><span class="tag">Rice bacterial blight field dataset</span></td>
+<td class="acc">Stable performance across lighting conditions</td>
+<td>Edge-deployable</td>
+<td>Edge device (embedded processor)</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Cross-modal attention learns optimal RGB/NIR fusion weights; stable under variable field lighting; multi-modal edge fusion</td>
+<td class="lim">Single disease; custom dataset; NIR sensor adds hardware cost</td>
+</tr>
+<tr data-cat="Edge/TinyML">
+<td class="ref">[E3]<br><span class="year">2025</span></td>
+<td><span class="auth">Yao et al.</span></td>
+<td><span class="pill p-edge">Edge/TinyML</span></td>
+<td class="key">DGS-YOLOv7-Tiny: Global Attention + DGSConv + SIoU loss</td>
+<td><span class="tag">Custom 20-class pest + disease dataset</span></td>
+<td class="acc">87.4% mAP@0.5 · 5.2 MB model · 15+ FPS on RPi4</td>
+<td>15+ FPS on RPi4</td>
+<td>Raspberry Pi 4</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">DGSConv reduces params while retaining feature detail; 15+ FPS on RPi4; Global Attention improves small-object detection</td>
+<td class="lim">Single-location validation; custom dataset limits cross-study comparison</td>
+</tr>
+<tr data-cat="Edge/TinyML">
+<td class="ref">[E4]<br><span class="year">2024</span></td>
+<td><span class="auth">Karim et al.</span></td>
+<td><span class="pill p-edge">Edge/TinyML</span></td>
+<td class="key">MobileNetV3-Large + TF Lite + Grad-CAM on Raspberry Pi 4</td>
+<td><span class="tag">Grape leaf disease dataset</span></td>
+<td class="acc">99.66% accuracy · 47 ms inference (no GPU)</td>
+<td>47 ms (RPi4, no GPU)</td>
+<td>Raspberry Pi 4 + TensorFlow Lite</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">47 ms inference without GPU; Grad-CAM confirms biologically plausible feature attention; practical edge deployment guide</td>
+<td class="lim">Grape disease only — not pest detection bodies; single-platform test</td>
+</tr>
+<tr data-cat="Smart Trap">
+<td class="ref">[S1]<br><span class="year">2025</span></td>
+<td><span class="auth">Farooq et al.</span></td>
+<td><span class="pill p-trap">Smart Trap</span></td>
+<td class="key">Yolo-Pest: fine-tuned YOLOv8x + pheromone smart trap + IoT</td>
+<td><span class="tag">Field mango orchard + maize (2 species: fruit fly + fall armyworm)</span></td>
+<td class="acc">&gt;95% precision on both species</td>
+<td>Real-time field inference</td>
+<td>Raspberry Pi + solar panel + cellular</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>Cellular</td>
+<td class="key">IoT pheromone smart trap; 3-day solar autonomy; YOLOv8x fine-tuned per species; cloud dashboard + mobile app alerts</td>
+<td class="lim">2 species only; single region; no multi-pest generalization</td>
+</tr>
+<tr data-cat="Smart Trap">
+<td class="ref">[S2b]<br><span class="year">2023</span></td>
+<td><span class="auth">Garg et al.</span></td>
+<td><span class="pill p-trap">Smart Trap</span></td>
+<td class="key">CROPCARE: MobileNetV2 + adaptive preprocessing pipeline</td>
+<td><span class="tag">Custom (tomato, pepper, bean; 6 pests)</span></td>
+<td class="acc">&lt;100 ms inference latency · 90 s alert delivery</td>
+<td>&lt;100 ms</td>
+<td>Jetson Nano + WiFi</td>
+<td><span class="tag">Edge</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td>WiFi</td>
+<td class="key">Adaptive histogram equalization + background subtraction on trap images; 90 s end-to-end alert; modular layered architecture</td>
+<td class="lim">3 crops; proprietary dataset; no open benchmark validation</td>
+</tr>
+<tr data-cat="UAV">
+<td class="ref">[U2]<br><span class="year">2024</span></td>
+<td><span class="auth">Zhu et al.</span></td>
+<td><span class="pill p-uav">UAV</span></td>
+<td class="key">Review: DL for UAV remote sensing pest + disease (76 studies)</td>
+<td><span class="tag">Literature synthesis (76 peer-reviewed studies)</span></td>
+<td class="acc">Multispectral &gt; RGB for early-stage detection</td>
+<td>N/A (review)</td>
+<td>Multispectral + hyperspectral UAV</td>
+<td><span class="tag">UAV</span></td>
+<td><span class="na">N/A</span></td>
+<td>Cellular</td>
+<td class="key">First systematic review showing multispectral UAV imagery consistently outperforms RGB for early-stage pest stress detection</td>
+<td class="lim">No new dataset or model; 2024 cutoff; aerial dataset scarcity identified as primary bottleneck</td>
+</tr>
+<tr data-cat="UAV">
+<td class="ref">[U1]<br><span class="year">2024</span></td>
+<td><span class="auth">Anam et al.</span></td>
+<td><span class="pill p-uav">UAV</span></td>
+<td class="key">Systematic review: UAV + AI for pest, disease, weed (147 studies)</td>
+<td><span class="tag">Literature synthesis (147 studies, 2018–2023)</span></td>
+<td class="acc">25–60% pesticide reduction in field trials</td>
+<td>N/A (review)</td>
+<td>Multi-rotor UAV + AI payload</td>
+<td><span class="tag">UAV</span></td>
+<td><span class="na">N/A</span></td>
+<td>Cellular</td>
+<td class="key">Documents 3× publication growth 2020–2023; UAV+variable-rate sprayer reduces pesticide 25–60%; highlights regulatory barriers</td>
+<td class="lim">Regulatory fragmentation; high cost; fixed-wing vs. multi-rotor tradeoffs not resolved</td>
+</tr>
+<tr data-cat="UAV">
+<td class="ref">[U3]<br><span class="year">2024</span></td>
+<td><span class="auth">Khan et al.</span></td>
+<td><span class="pill p-uav">UAV</span></td>
+<td class="key">Drone-IoT integration: economic + technical analysis</td>
+<td><span class="tag">Economic modelling + literature review</span></td>
+<td class="acc">ROI positive for farms &gt;5 ha</td>
+<td>N/A (economic model)</td>
+<td>Drone + ground IoT node network</td>
+<td><span class="tag">Hybrid</span></td>
+<td><span class="na">N/A</span></td>
+<td>Cellular/LoRa</td>
+<td class="key">Economic break-even model for drone-IoT pest management; ROI positive &gt;5 ha; complementary coverage analysis (IoT=temporal, UAV=spatial)</td>
+<td class="lim">Model-based analysis; limited empirical field trial validation</td>
+</tr>
+<tr data-cat="Survey">
+<td class="ref">[B2]<br><span class="year">2023</span></td>
+<td><span class="auth">Kiobia et al.</span></td>
+<td><span class="pill p-sur">Survey</span></td>
+<td class="key">Review: AI + IoT for cotton insect pest detection (80+ studies)</td>
+<td><span class="tag">Literature synthesis (80+ studies)</span></td>
+<td class="acc">70–98% detection accuracy range</td>
+<td>N/A (review)</td>
+<td>Camera + microphone IoT sensors</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Comprehensive cotton pest review; documents 70–98% accuracy range; identifies multi-species detection gap; power management gap</td>
+<td class="lim">Cotton only; no novel model proposed; highlights multi-species gap still unaddressed</td>
+</tr>
+<tr data-cat="Survey">
+<td class="ref">[B5]<br><span class="year">2021</span></td>
+<td><span class="auth">Ouhami et al.</span></td>
+<td><span class="pill p-sur">Survey</span></td>
+<td class="key">Survey: CV + IoT + data fusion for crop disease (multi-modal)</td>
+<td><span class="tag">Literature synthesis (multi-modal)</span></td>
+<td class="acc">Fusion consistently outperforms single modality</td>
+<td>N/A (review)</td>
+<td>IoT + UAV + satellite + ground imaging</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Foundational multi-modal fusion taxonomy; first systematic review covering IoT + CV + satellite fusion for crop disease detection</td>
+<td class="lim">2021 cutoff — pre-dominance of YOLOv5+; pre-large-scale edge deployment era</td>
+</tr>
+<tr data-cat="Survey">
+<td class="ref">[C1]<br><span class="year">2025</span></td>
+<td><span class="auth">Shoaib et al.</span></td>
+<td><span class="pill p-sur">Survey</span></td>
+<td class="key">Comprehensive review: CNN → Faster R-CNN → YOLO → ViT (200+ papers)</td>
+<td><span class="tag">Literature synthesis (200+ papers, 2019–2024)</span></td>
+<td class="acc">One-stage detectors dominate; ViT emerging</td>
+<td>N/A (review)</td>
+<td>N/A</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Most recent comprehensive deep learning review; documents shift to one-stage detection dominance; ViT emergence mapped; XAI gap identified</td>
+<td class="lim">No novel experimental contribution; qualitative architecture comparison</td>
+</tr>
+<tr data-cat="Survey">
+<td class="ref">[C7]<br><span class="year">2023</span></td>
+<td><span class="auth">Popescu et al.</span></td>
+<td><span class="pill p-sur">Survey</span></td>
+<td class="key">Review: ANN trends in harmful insect detection (47 architectures)</td>
+<td><span class="tag">Literature synthesis (47 architectures across crops)</span></td>
+<td class="acc">Augmentation &gt; architecture for small datasets</td>
+<td>N/A (review)</td>
+<td>N/A</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Key finding: data augmentation impact &gt; architectural choice for datasets &lt;10K images; CNN→hybrid-transformer transition documented</td>
+<td class="lim">Qualitative review; no new model or dataset; 47 architectures without standardized comparison metric</td>
+</tr>
+<tr data-cat="Survey">
+<td class="ref">[C6]<br><span class="year">2023</span></td>
+<td><span class="auth">Prasath &amp; Akila</span></td>
+<td><span class="pill p-sur">Survey</span></td>
+<td class="key">Survey: IoT-aided pest detection + classification (image processing techniques)</td>
+<td><span class="tag">Literature synthesis (IoT + image processing)</span></td>
+<td class="acc">Survey-based findings</td>
+<td>N/A (survey)</td>
+<td>N/A</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Comprehensive survey of IoT pest detection taxonomies; categorizes ML + DL methods by IoT architecture and pest type</td>
+<td class="lim">Published 2023; limited coverage of edge/TinyML era</td>
+</tr>
+<tr data-cat="Dataset">
+<td class="ref">[D1]<br><span class="year">2019</span></td>
+<td><span class="auth">Wu et al.</span></td>
+<td><span class="pill p-dat">Dataset</span></td>
+<td class="key">IP102 benchmark dataset creation + baseline model evaluation</td>
+<td><span class="tag">IP102: 102 classes · 75,222 images</span></td>
+<td class="acc">Baseline CNN: ~45–55% top-1 acc</td>
+<td>N/A</td>
+<td>N/A (dataset paper)</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">De facto standard benchmark for insect pest recognition; 102 species, 75K images; enables cross-study comparison; web-sourced diversity</td>
+<td class="lim">Web-sourced — not field-realistic; highly imbalanced classes; 30 species with &lt;100 training images</td>
+</tr>
+<tr data-cat="Dataset">
+<td class="ref">[D2]<br><span class="year">2020</span></td>
+<td><span class="auth">Wang Q.J. et al.</span></td>
+<td><span class="pill p-dat">Dataset</span></td>
+<td class="key">Pest24 small-object detection benchmark creation</td>
+<td><span class="tag">Pest24: 24 classes · 25,378 images (field trap-collected)</span></td>
+<td class="acc">All models show significantly lower perf vs. IP102</td>
+<td>N/A</td>
+<td>N/A (dataset paper)</td>
+<td><span class="tag">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">First field-realistic small-object pest detection benchmark; trap-collected imagery; exposes large gap between IP102 and field performance</td>
+<td class="lim">24 classes China-specific; does not cover global pest diversity</td>
+</tr>
+<tr data-cat="Dataset">
+<td class="ref">[C10b]<br><span class="year">2025</span></td>
+<td><span class="auth">Zhang L. et al.</span></td>
+<td><span class="pill p-dat">Dataset</span></td>
+<td class="key">New annotated multi-species field dataset + recognition model</td>
+<td><span class="tag">New multi-species field dataset (2025)</span></td>
+<td class="acc">Improved dense-cluster detection vs. baselines</td>
+<td>GPU inference</td>
+<td>GPU workstation</td>
+<td><span class="tag">Cloud</span></td>
+<td><span class="yes">✓ Yes</span></td>
+<td><span class="na">N/A</span></td>
+<td class="key">Releases new field-collected multi-species annotated dataset addressing dense-target gap in existing benchmarks</td>
+<td class="lim">Limited cross-dataset validation; geography/climate scope not specified</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+
+<script>
+const papers=[
+{ref:"[I1]",authors:"Nyakuri et al.",year:"2025",cat:"IoT System",model:"Tiny-LiteNet (custom lightweight CNN, knowledge distillation from MobileNetV2)",dataset:"PlantVillage + custom field (Rwanda)",acc:"98.6% acc · 98.4% F1 · 98.2% Recall",speed:"16 ms",platform:"Raspberry Pi 5 + HD camera + GSM/GPRS",deploy:"Edge",rt:"Yes",comm:"GSM/GPRS",key:"First solar-powered edge IoT pest device; 1.2 MB model; Grad-CAM explainability; benchmarked 6 edge platforms",lim:"Limited pest species; Africa-only field dataset"},
+{ref:"[B1]",authors:"Ahmed et al.",year:"2024",cat:"IoT System",model:"IoT platform + cloud ML + automated pesticide actuators",dataset:"Custom multi-sensor field dataset",acc:"34% pesticide reduction vs. baseline",speed:"<1 min alert",platform:"Multi-sensor nodes + cloud backend",deploy:"Hybrid",rt:"Yes",comm:"Cellular/WiFi",key:"Closed-loop IoT pest management; first validated 34% pesticide reduction; sensor fusion (temp, humidity, image)",lim:"Single crop; cloud dependency; no offline mode"},
+{ref:"[B3]",authors:"Ibrahim et al.",year:"2025",cat:"IoT System",model:"ResNet50 + IoT pivot + targeted spray arm",dataset:"Custom pest + disease dataset",acc:"96%+ classification accuracy",speed:"Real-time",platform:"Raspberry Pi + proximity sensors + spray actuator",deploy:"Edge+Cloud",rt:"Yes",comm:"WiFi",key:"Automated treatment response on positive detection; targeted spray reduces chemical use; proximity-triggered capture",lim:"Lighting sensitivity; single crop type; single deployment location"},
+{ref:"[B4]",authors:"Chen et al.",year:"2020",cat:"IoT System",model:"AIoT: image recognition + environmental sensor fusion",dataset:"Custom pest dataset (multi-sensor)",acc:"Pioneering system — qualitative validation",speed:"Real-time",platform:"IoT embedded node",deploy:"Cloud",rt:"Yes",comm:"WiFi",key:"Pioneering AIoT fusion showing visual + environmental sensors outperform single modality for pest detection",lim:"Limited species diversity; no quantitative comparison to pure-CV baselines"},
+{ref:"[I3]",authors:"Azfar et al.",year:"2023",cat:"IoT System",model:"Motion sensors + CNN camera classifier + drone spray",dataset:"Custom cotton pest dataset",acc:"System validated — event-triggered design",speed:"Event-triggered",platform:"Arduino + Raspberry Pi + drone",deploy:"Edge",rt:"Yes",comm:"WiFi",key:"Event-triggered sensing: activates CNN only when motion detected, cuts power use vs. continuous imaging",lim:"Cotton pest only; single-pest focus; no species-level accuracy reported"},
+{ref:"[S2]",authors:"Garg et al.",year:"2023",cat:"IoT System",model:"CROPCARE: MobileNetV2 + Jetson Nano + adaptive preprocessing",dataset:"Custom (tomato, pepper, bean; 6 pest species)",acc:"<100 ms inference; 90 s alert delivery",speed:"<100 ms",platform:"Jetson Nano + WiFi",deploy:"Edge",rt:"Yes",comm:"WiFi",key:"Modular AIoT architecture; adaptive histogram equalization reduces false positives; mobile alert delivery",lim:"3 crops; proprietary dataset; no edge quantization"},
+
+{ref:"[C3]",authors:"Ullah et al.",year:"2022",cat:"CNN",model:"DeepPestNet — custom 11-layer CNN with multi-scale feature blocks",dataset:"Deng crop pest dataset (10 classes)",acc:"98.92% accuracy",speed:"GPU inference",platform:"GPU workstation",deploy:"Cloud",rt:"No",comm:"N/A",key:"Purpose-built pest CNN outperforms adapted VGG-16, ResNet-50, InceptionV3; optimized for inter-species visual similarity",lim:"Single dataset (10 classes); no edge deployment; no IoT integration"},
+{ref:"[C4]",authors:"Albattah et al.",year:"2022",cat:"CNN",model:"Improved EfficientNetV2-B4 + additional dense layers + batch norm",dataset:"PlantVillage (drone-captured)",acc:"99.99% acc · 99.63% prec · 99.93% recall",speed:"GPU inference",platform:"GPU + drone camera",deploy:"Cloud",rt:"No",comm:"N/A",key:"Drone + improved EfficientNetV2-B4; batch norm at input standardizes aerial imagery; multi-class disease + pest",lim:"PlantVillage only (controlled); high accuracy may not generalize to field conditions"},
+{ref:"[C2]",authors:"Venkateswara et al.",year:"2025",cat:"CNN",model:"Autoencoder-based augmentation + CNN classifier + RGB localization",dataset:"IP102 (82 of 102 classes)",acc:"Improved mAP on rare classes vs. baselines",speed:"GPU inference",platform:"GPU workstation",deploy:"Cloud",rt:"No",comm:"N/A",key:"Autoencoder synthetic augmentation for long-tail IP102 classes; RGB + object detection for simultaneous localization",lim:"IP102 only; no IoT integration; no edge deployment evaluated"},
+{ref:"[C5]",authors:"Subburaj et al.",year:"2024",cat:"CNN",model:"EfficientNetV2 transfer learning + Grad-CAM explainability",dataset:"Custom agricultural pest dataset",acc:"High accuracy under high intra-class variability",speed:"GPU inference",platform:"GPU workstation",deploy:"Cloud",rt:"No",comm:"N/A",key:"Grad-CAM validates model attends to biologically meaningful regions; robust to high intraspecies variability",lim:"Custom dataset limits cross-study comparison; no quantitative mAP vs. standard benchmark"},
+
+{ref:"[C9]",authors:"Zhang X. et al.",year:"2023",cat:"YOLO",model:"Improved YOLOv5 + copy-paste data augmentation",dataset:"Greenhouse sticky trap (5 species: thrips, whitefly, aphid, leafminer, housefly)",acc:"96% precision (↑ from 64% baseline)",speed:"Real-time GPU",platform:"GPU + greenhouse camera system",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"End-to-end system design: LED trap device + copy-paste augmentation + improved YOLOv5; 32pp precision gain",lim:"Greenhouse only; 5 species; no edge deployment"},
+{ref:"[C8]",authors:"Zhang W. et al.",year:"2022",cat:"YOLO",model:"Rotation detection algorithm + YOLOv5 backbone + rotated anchors",dataset:"Multi-species field pest dataset",acc:"Reduced FP vs. axis-aligned detectors",speed:"Real-time GPU",platform:"GPU workstation",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"First rotation-aware pest detector; arbitrary-orientation bounding boxes reduce FP for rotated pest instances",lim:"Occlusion by vegetation remains main failure mode; no IoT integration"},
+{ref:"[Y1]",authors:"Dong et al.",year:"2024",cat:"YOLO",model:"PestLite: YOLOv5 + MTSPPF + involution + CARAFE upsampling",dataset:"IP102",acc:"Competitive mAP; model size ↓ vs. YOLOv5",speed:"Faster than YOLOv5",platform:"GPU workstation",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"MTSPPF replaces SPP for multi-scale simultaneous feature capture; involution + CARAFE reduce params without mAP loss",lim:"IP102 only; no IoT or edge deployment tested"},
+{ref:"[Y2]",authors:"Xiang et al.",year:"2023",cat:"YOLO",model:"Yolo-Pest: YOLOv5 + CAC3 cross-attention CSP module",dataset:"Teddy Cup pest dataset (small targets)",acc:"Highest mAP@0.5; 30+ FPS",speed:"30+ FPS GPU",platform:"GPU workstation",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"CAC3 attention-guided CSP block improves small-target detection; outperforms YOLOv3, v4, v5, SSD, Faster R-CNN",lim:"Single small-target dataset; no multi-crop or geographic validation"},
+{ref:"[Y3]",authors:"Tang et al.",year:"2023",cat:"YOLO",model:"Improved Pest-YOLO: ECA attention + transformer encoder in YOLOv5 neck",dataset:"Pest24 (24 classes, 25K images)",acc:"73.4% mAP",speed:"Multi-platform benchmarked",platform:"GPU / CPU / embedded",deploy:"Cloud/Edge",rt:"Yes",comm:"N/A",key:"ECA + transformer neck captures channel-wise and long-range spatial dependencies; multi-platform latency analysis provided",lim:"Pest24 only; 24 classes China-specific; accuracy lower than CNN classifiers on controlled data"},
+{ref:"[Y4]",authors:"Zheng et al.",year:"2024",cat:"YOLO",model:"Rice-YOLO: YOLOv8-N + efficient detection head + dynamic upsampling",dataset:"IP102 + R2000 (rice-specific, 16 classes)",acc:"98.8% mAP@0.5 (R2000) · 76.6% mAP@0.5 (IP102)",speed:"Lightweight, near real-time",platform:"GPU workstation",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"Crop-specific model adaptation; rice-specialized YOLOv8-N outperforms generic models on R2000 by 2.8pp",lim:"Rice only; limited crop generalization tested"},
+{ref:"[Y5]",authors:"Khan et al.",year:"2024",cat:"YOLO",model:"YOLOv5s + attention modules + expanded CSP + UAV pipeline",dataset:"Aerial UAV imagery (crop pest survey)",acc:"96% avg precision · 93% avg recall",speed:"Real-time flight processing",platform:"GPU + UAV payload",deploy:"Cloud",rt:"Yes",comm:"Cellular",key:"UAV-optimized YOLOv5s with attention and CSP expansion; 96% AP from 5–15m altitude — comparable to ground-level",lim:"Limited pest species in aerial dataset; single altitude range tested"},
+{ref:"[Y6]",authors:"Ali F. et al.",year:"2023",cat:"YOLO",model:"Faster-PestNet: Faster R-CNN + MobileNet backbone (lightweight)",dataset:"IP102 (102 classes)",acc:"82.43% accuracy",speed:"CPU-deployable",platform:"Mid-range CPU / IoT processor",deploy:"Edge",rt:"Yes",comm:"N/A",key:"First CPU-deployable two-stage pest detector; 82.43% on IP102 without GPU — viable for IoT field devices",lim:"Accuracy gap vs. GPU models; two-stage latency higher than YOLO for edge use"},
+{ref:"[C10]",authors:"Zhang L. et al.",year:"2025",cat:"YOLO",model:"Multi-scale hierarchical CNN for dense multi-species localization",dataset:"New annotated multi-species field dataset",acc:"Improved detection in dense pest clusters",speed:"GPU inference",platform:"GPU workstation",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"Advances dense-cluster pest detection; new multi-species field dataset released; hierarchical feature extraction at multiple scales",lim:"New dataset — limited cross-dataset validation; no IoT integration"},
+
+{ref:"[I4]",authors:"Ali M.A. et al.",year:"2024",cat:"IoT System",model:"Acoustic PID sensors + HFDLNet deep learning for sound signatures",dataset:"72-species acoustic pest dataset (7,200 recordings)",acc:"99.87% acc · 99.93% F1 · 99.96% recall",speed:"Real-time acoustic",platform:"IoT acoustic sensor node + solar generator",deploy:"Hybrid",rt:"Yes",comm:"WiFi",key:"Acoustic pest detection penetrates canopy opacity; 99.87% on 72 species; solar-powered field deployment; complements visual CV",lim:"Acoustic modality only; no visual fusion demonstrated; single-environment validation"},
+{ref:"[I1b]",authors:"Prasath & Akila",year:"2023",cat:"IoT System",model:"WO-DNN (weight-optimized deep neural network) + HHO metaheuristic + IoT",dataset:"Multi-species agricultural (IoT sensor-collected)",acc:"99.87% accuracy",speed:"Cloud inference",platform:"Distributed agricultural IoT sensors + cloud",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"IoT sensor network with HHO-optimized DNN; WO-DNN outperforms YOLOv5m and Faster-PestNet; multi-class capability",lim:"Cloud-dependent; proprietary dataset; no edge deployment tested"},
+
+{ref:"[E1]",authors:"Gookyi et al.",year:"2024",cat:"Edge/TinyML",model:"TinyML: 8-bit quantized CNN on Arduino Nano 33 BLE Sense",dataset:"Maize leaf disease dataset",acc:"<2% accuracy loss at 75% model compression",speed:"MCU real-time",platform:"Arduino Nano 33 BLE Sense",deploy:"TinyML",rt:"Yes",comm:"BLE",key:"8-bit quantization enables CNN on sub-$20 MCU; <2% accuracy loss at 75% model compression; TinyML platform comparison (Edge Impulse, TF Lite)",lim:"Maize only; limited pest diversity; leaf disease not pest bodies"},
+{ref:"[E2]",authors:"Zhang J. et al.",year:"2024",cat:"Edge/TinyML",model:"ISMSFuse: RGB + NIR spectral fusion with cross-modal attention for edge",dataset:"Rice bacterial blight field dataset",acc:"Stable performance across lighting conditions",speed:"Edge-deployable",platform:"Edge device (embedded processor)",deploy:"Edge",rt:"Yes",comm:"N/A",key:"Cross-modal attention learns optimal RGB/NIR fusion weights; stable under variable field lighting; multi-modal edge fusion",lim:"Single disease; custom dataset; NIR sensor adds hardware cost"},
+{ref:"[E3]",authors:"Yao et al.",year:"2025",cat:"Edge/TinyML",model:"DGS-YOLOv7-Tiny: Global Attention + DGSConv + SIoU loss",dataset:"Custom 20-class pest + disease dataset",acc:"87.4% mAP@0.5 · 5.2 MB model · 15+ FPS on RPi4",speed:"15+ FPS on RPi4",platform:"Raspberry Pi 4",deploy:"Edge",rt:"Yes",comm:"N/A",key:"DGSConv reduces params while retaining feature detail; 15+ FPS on RPi4; Global Attention improves small-object detection",lim:"Single-location validation; custom dataset limits cross-study comparison"},
+{ref:"[E4]",authors:"Karim et al.",year:"2024",cat:"Edge/TinyML",model:"MobileNetV3-Large + TF Lite + Grad-CAM on Raspberry Pi 4",dataset:"Grape leaf disease dataset",acc:"99.66% accuracy · 47 ms inference (no GPU)",speed:"47 ms (RPi4, no GPU)",platform:"Raspberry Pi 4 + TensorFlow Lite",deploy:"Edge",rt:"Yes",comm:"N/A",key:"47 ms inference without GPU; Grad-CAM confirms biologically plausible feature attention; practical edge deployment guide",lim:"Grape disease only — not pest detection bodies; single-platform test"},
+
+{ref:"[S1]",authors:"Farooq et al.",year:"2025",cat:"Smart Trap",model:"Yolo-Pest: fine-tuned YOLOv8x + pheromone smart trap + IoT",dataset:"Field mango orchard + maize (2 species: fruit fly + fall armyworm)",acc:">95% precision on both species",speed:"Real-time field inference",platform:"Raspberry Pi + solar panel + cellular",deploy:"Edge",rt:"Yes",comm:"Cellular",key:"IoT pheromone smart trap; 3-day solar autonomy; YOLOv8x fine-tuned per species; cloud dashboard + mobile app alerts",lim:"2 species only; single region; no multi-pest generalization"},
+{ref:"[S2b]",authors:"Garg et al.",year:"2023",cat:"Smart Trap",model:"CROPCARE: MobileNetV2 + adaptive preprocessing pipeline",dataset:"Custom (tomato, pepper, bean; 6 pests)",acc:"<100 ms inference latency · 90 s alert delivery",speed:"<100 ms",platform:"Jetson Nano + WiFi",deploy:"Edge",rt:"Yes",comm:"WiFi",key:"Adaptive histogram equalization + background subtraction on trap images; 90 s end-to-end alert; modular layered architecture",lim:"3 crops; proprietary dataset; no open benchmark validation"},
+
+{ref:"[U2]",authors:"Zhu et al.",year:"2024",cat:"UAV",model:"Review: DL for UAV remote sensing pest + disease (76 studies)",dataset:"Literature synthesis (76 peer-reviewed studies)",acc:"Multispectral > RGB for early-stage detection",speed:"N/A (review)",platform:"Multispectral + hyperspectral UAV",deploy:"UAV",rt:"N/A",comm:"Cellular",key:"First systematic review showing multispectral UAV imagery consistently outperforms RGB for early-stage pest stress detection",lim:"No new dataset or model; 2024 cutoff; aerial dataset scarcity identified as primary bottleneck"},
+{ref:"[U1]",authors:"Anam et al.",year:"2024",cat:"UAV",model:"Systematic review: UAV + AI for pest, disease, weed (147 studies)",dataset:"Literature synthesis (147 studies, 2018–2023)",acc:"25–60% pesticide reduction in field trials",speed:"N/A (review)",platform:"Multi-rotor UAV + AI payload",deploy:"UAV",rt:"N/A",comm:"Cellular",key:"Documents 3× publication growth 2020–2023; UAV+variable-rate sprayer reduces pesticide 25–60%; highlights regulatory barriers",lim:"Regulatory fragmentation; high cost; fixed-wing vs. multi-rotor tradeoffs not resolved"},
+{ref:"[U3]",authors:"Khan et al.",year:"2024",cat:"UAV",model:"Drone-IoT integration: economic + technical analysis",dataset:"Economic modelling + literature review",acc:"ROI positive for farms >5 ha",speed:"N/A (economic model)",platform:"Drone + ground IoT node network",deploy:"Hybrid",rt:"N/A",comm:"Cellular/LoRa",key:"Economic break-even model for drone-IoT pest management; ROI positive >5 ha; complementary coverage analysis (IoT=temporal, UAV=spatial)",lim:"Model-based analysis; limited empirical field trial validation"},
+
+{ref:"[B2]",authors:"Kiobia et al.",year:"2023",cat:"Survey",model:"Review: AI + IoT for cotton insect pest detection (80+ studies)",dataset:"Literature synthesis (80+ studies)",acc:"70–98% detection accuracy range",speed:"N/A (review)",platform:"Camera + microphone IoT sensors",deploy:"N/A",rt:"N/A",comm:"N/A",key:"Comprehensive cotton pest review; documents 70–98% accuracy range; identifies multi-species detection gap; power management gap",lim:"Cotton only; no novel model proposed; highlights multi-species gap still unaddressed"},
+{ref:"[B5]",authors:"Ouhami et al.",year:"2021",cat:"Survey",model:"Survey: CV + IoT + data fusion for crop disease (multi-modal)",dataset:"Literature synthesis (multi-modal)",acc:"Fusion consistently outperforms single modality",speed:"N/A (review)",platform:"IoT + UAV + satellite + ground imaging",deploy:"N/A",rt:"N/A",comm:"N/A",key:"Foundational multi-modal fusion taxonomy; first systematic review covering IoT + CV + satellite fusion for crop disease detection",lim:"2021 cutoff — pre-dominance of YOLOv5+; pre-large-scale edge deployment era"},
+{ref:"[C1]",authors:"Shoaib et al.",year:"2025",cat:"Survey",model:"Comprehensive review: CNN → Faster R-CNN → YOLO → ViT (200+ papers)",dataset:"Literature synthesis (200+ papers, 2019–2024)",acc:"One-stage detectors dominate; ViT emerging",speed:"N/A (review)",platform:"N/A",deploy:"N/A",rt:"N/A",comm:"N/A",key:"Most recent comprehensive deep learning review; documents shift to one-stage detection dominance; ViT emergence mapped; XAI gap identified",lim:"No novel experimental contribution; qualitative architecture comparison"},
+{ref:"[C7]",authors:"Popescu et al.",year:"2023",cat:"Survey",model:"Review: ANN trends in harmful insect detection (47 architectures)",dataset:"Literature synthesis (47 architectures across crops)",acc:"Augmentation > architecture for small datasets",speed:"N/A (review)",platform:"N/A",deploy:"N/A",rt:"N/A",comm:"N/A",key:"Key finding: data augmentation impact > architectural choice for datasets <10K images; CNN→hybrid-transformer transition documented",lim:"Qualitative review; no new model or dataset; 47 architectures without standardized comparison metric"},
+{ref:"[C6]",authors:"Prasath & Akila",year:"2023",cat:"Survey",model:"Survey: IoT-aided pest detection + classification (image processing techniques)",dataset:"Literature synthesis (IoT + image processing)",acc:"Survey-based findings",speed:"N/A (survey)",platform:"N/A",deploy:"N/A",rt:"N/A",comm:"N/A",key:"Comprehensive survey of IoT pest detection taxonomies; categorizes ML + DL methods by IoT architecture and pest type",lim:"Published 2023; limited coverage of edge/TinyML era"},
+
+{ref:"[D1]",authors:"Wu et al.",year:"2019",cat:"Dataset",model:"IP102 benchmark dataset creation + baseline model evaluation",dataset:"IP102: 102 classes · 75,222 images",acc:"Baseline CNN: ~45–55% top-1 acc",speed:"N/A",platform:"N/A (dataset paper)",deploy:"N/A",rt:"N/A",comm:"N/A",key:"De facto standard benchmark for insect pest recognition; 102 species, 75K images; enables cross-study comparison; web-sourced diversity",lim:"Web-sourced — not field-realistic; highly imbalanced classes; 30 species with <100 training images"},
+{ref:"[D2]",authors:"Wang Q.J. et al.",year:"2020",cat:"Dataset",model:"Pest24 small-object detection benchmark creation",dataset:"Pest24: 24 classes · 25,378 images (field trap-collected)",acc:"All models show significantly lower perf vs. IP102",speed:"N/A",platform:"N/A (dataset paper)",deploy:"N/A",rt:"N/A",comm:"N/A",key:"First field-realistic small-object pest detection benchmark; trap-collected imagery; exposes large gap between IP102 and field performance",lim:"24 classes China-specific; does not cover global pest diversity"},
+{ref:"[C10b]",authors:"Zhang L. et al.",year:"2025",cat:"Dataset",model:"New annotated multi-species field dataset + recognition model",dataset:"New multi-species field dataset (2025)",acc:"Improved dense-cluster detection vs. baselines",speed:"GPU inference",platform:"GPU workstation",deploy:"Cloud",rt:"Yes",comm:"N/A",key:"Releases new field-collected multi-species annotated dataset addressing dense-target gap in existing benchmarks",lim:"Limited cross-dataset validation; geography/climate scope not specified"}
+];
+
+function catClass(c){
+const m={"IoT System":"p-iot","CNN":"p-cnn","YOLO":"p-yolo","Edge/TinyML":"p-edge","UAV":"p-uav","Smart Trap":"p-trap","Survey":"p-sur","Dataset":"p-dat"};
+return m[c]||"p-sur";
+}
+function rtStyle(v){if(v==="Yes")return'<span class="yes">✓ Yes</span>';if(v==="No")return'<span class="no">✗ No</span>';return'<span class="na">N/A</span>';}
+
+let cur="all";
+
+function render(filter){
+const body=document.getElementById("tbody");
+const rows=papers.filter(p=>filter==="all"||p.cat===filter);
+body.innerHTML=rows.map(p=>`
+<tr data-cat="${p.cat}">
+<td class="ref">${p.ref}<br><span class="year">${p.year}</span></td>
+<td><span class="auth">${p.authors}</span></td>
+<td><span class="pill ${catClass(p.cat)}">${p.cat}</span></td>
+<td class="key">${p.model}</td>
+<td><span class="tag">${p.dataset}</span></td>
+<td class="acc">${p.acc}</td>
+<td>${p.speed}</td>
+<td>${p.platform}</td>
+<td><span class="tag">${p.deploy}</span></td>
+<td>${rtStyle(p.rt)}</td>
+<td>${p.comm==="N/A"?'<span class="na">N/A</span>':p.comm}</td>
+<td class="key">${p.key}</td>
+<td class="lim">${p.lim}</td>
+</tr>`).join("");
+document.getElementById("cnt").innerHTML=`Showing <strong>${rows.length}</strong> of ${papers.length} papers`;
+}
+
+document.querySelectorAll(".fb").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".fb").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+cur=btn.dataset.cat;
+render(cur);
+});
+});
+
+render("all");
+</script>
+
+</body>
+</html>
